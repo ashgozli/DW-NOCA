@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deskwitness"
+version = "0.1.0"
+description = "DW-NOCA: watch, replay and check what NVIDIA NOCA computer-use agents do. Not made or endorsed by NVIDIA."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+deskwitness = "deskwitness.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "playwright==1.66.1"]
+
+[tool.setuptools]
+packages = ["deskwitness"]
+
+[tool.setuptools.package-data]
+deskwitness = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,2 @@
+# The tests are for a checkout of the repository. A source package without tests/conftest.py would run them on a person's real settings.
+prune tests

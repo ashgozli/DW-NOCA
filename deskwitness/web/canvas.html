@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>DW-NOCA</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="canvas">
+<header class="bar">
+  <div class="brand"><b>DW-NOCA</b><small>For NVIDIA NOCA agents. Not made or endorsed by NVIDIA.</small></div>
+  <p id="note" role="status">Connecting…</p>
+  <div id="zoom" role="group" aria-label="Zoom"><button id="out" type="button" aria-label="Zoom out">−</button><button id="fit" type="button">Fit</button><button id="in" type="button" aria-label="Zoom in">+</button></div>
+  <a href="/settings">Settings</a>
+</header>
+<main id="space" aria-label="Agents and the parts of their work. Drag to move, and use the zoom buttons or the plus and minus keys to zoom.">
+  <div id="world"><svg id="lines" aria-hidden="true"></svg></div>
+  <div id="needs"></div>
+  <p id="hint">Drag to move. Pinch, or hold ⌘ or Ctrl and scroll, to zoom. Click a node to open it.</p>
+  <p id="empty" hidden>No agent is set up yet. <a href="/settings">Open Settings</a> to find yours.</p>
+</main>
+<script src="/words.js"></script>
+<script src="/canvas.js"></script>
+</body>
+</html>

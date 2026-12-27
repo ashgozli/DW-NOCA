@@ -1,0 +1,13 @@
+# Changed from noca-ui by jpliem (https://github.com/jpliem/noca-ui, Apache-2.0). See NOTICE.
+# Copy to ~/.config/systemd/user/, then: systemctl --user enable --now deskwitness
+[Unit]
+Description=DW-NOCA
+
+[Service]
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/bin/deskwitness
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

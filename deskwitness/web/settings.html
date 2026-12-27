@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Changed from noca-ui by jpliem (https://github.com/jpliem/noca-ui, Apache-2.0). See NOTICE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Settings · DW-NOCA</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page">
+<header class="bar"><a id="back" href="/">← Back</a><div class="brand"><b>DW-NOCA</b></div></header>
+<form id="settings" autocomplete="off">
+  <h1 class="large">Settings</h1>
+  <p id="saved-problem" class="bad" role="alert" hidden></p>
+
+  <fieldset id="all" disabled>
+  <section>
+    <h2>Model</h2>
+    <p>Any server with an OpenAI-compatible chat API. A change applies from the next reply, also in a running task.</p>
+    <label for="model_url">Model address</label>
+    <input id="model_url" type="url" required spellcheck="false" aria-describedby="url-note">
+    <small id="url-note">As seen from the computer that runs NOCA. It usually ends in /v1.</small>
+    <label for="model_key">API key</label>
+    <div class="row"><input id="model_key" type="password" autocomplete="new-password"><button id="forget-key" type="button" hidden>Remove key</button></div>
+    <small id="key-note"></small>
+    <small id="clear-note" class="warn" role="alert" hidden>This address is plain http on another computer. The key would cross the network unprotected, and anyone on the way could read it. Use an https address, or a server on this computer.</small>
+    <label for="model_name">Model</label>
+    <div class="row"><input id="model_name" list="models" spellcheck="false" required><button id="find" type="button">List models</button></div>
+    <datalist id="models"></datalist>
+    <small id="find-note" role="status"></small>
+    <label for="reasoning_effort">Thinking</label>
+    <select id="reasoning_effort">
+      <option value="">As NOCA is set up</option><option value="none">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+      <option value="omit">Do not send this option</option>
+    </select>
+    <small>More thinking is slower. Choose “Do not send” if the model server refuses the option.</small>
+    <label class="tick"><input id="steady" type="checkbox"> Help a small local model</label>
+    <small>Reminds it how NOCA's tools work, and asks again when a reply has no valid action. Good for models that run on your own computer.</small>
+    <label for="model_label">Name shown in the page</label>
+    <input id="model_label" maxlength="60" placeholder="Same as the model">
+    <div class="row"><button id="test" type="button">Test this model</button><span id="test-note" role="status"></span></div>
+  </section>
+
+  <section>
+    <h2>Tasks</h2>
+    <label for="default_mode">Permission for new tasks</label>
+    <select id="default_mode">
+      <option value="careful">Ask before clicks, typing and commands</option><option value="all">Ask before every step</option><option value="none">Never ask</option>
+    </select>
+    <label for="rules">Standing instructions</label>
+    <textarea id="rules" rows="6" maxlength="4000"></textarea>
+    <small>Added to every request. The model can still ignore them, so they do not replace the permission above.</small>
+    <label for="ideas">Example requests</label>
+    <textarea id="ideas" rows="4"></textarea>
+    <small>One per line, up to 8. They appear when you start a new task.</small>
+    <div id="cleared-row" class="row" hidden><button id="restore" type="button">Put the tasks you took off the list back</button><span id="restore-note" role="status"></span></div>
+  </section>
+
+  <section>
+    <h2>Agents</h2>
+    <p>Each agent is a NOCA sandbox with its own VM.</p>
+    <div id="desks"></div>
+    <div class="row"><button id="find-desks" type="button">Find my agents</button><button id="add-desk" type="button">Add one by hand</button><span id="desks-note" role="status"></span></div>
+    <label for="docker_host">Docker address</label>
+    <input id="docker_host" spellcheck="false" placeholder="As NOCA finds it by itself">
+    <small>Only when NOCA uses another Docker than the default, such as Colima: unix:///Users/you/.colima/default/docker.sock</small>
+  </section>
+
+  <section>
+    <h2>Recording</h2>
+    <label class="tick"><input id="record" type="checkbox"> Keep a picture of the desktop after each action</label>
+    <small id="record-note"></small>
+  </section>
+
+  <section>
+    <h2>Sign-in</h2>
+    <p>A browser is signed in with a link from <code>deskwitness open</code> or <code>deskwitness link</code>. The link works once, for two minutes. A sign-in ends after 12 hours, and when the page is started again.</p>
+    <div class="row"><button id="signout" type="button">Sign out all browsers</button><span id="signout-note" role="status"></span></div>
+  </section>
+
+  <template id="desk"><fieldset class="desk-set">
+    <div class="row"><h3></h3><button type="button" class="remove">Remove</button></div>
+    <label>NOCA sandbox <input data-key="sandbox" required spellcheck="false"></label>
+    <label>VM <input data-key="vm" required spellcheck="false"></label>
+    <small>multipass: and its name, or an ssh address such as noca@192.168.1.50 that works without a password.</small>
+    <label>NOCA's name for the VM <input data-key="noca_vm" spellcheck="false"></label>
+    <small>With it, DW-NOCA opens the desktop by itself and needs no address or password.</small>
+    <label>Desktop address <input data-key="desktop_url" spellcheck="false" placeholder="Opened by itself"></label>
+    <small>The VM's noVNC, if you open it yourself. Write localhost, not a number such as 127.0.0.1.</small>
+    <label>Desktop password <input data-key="password" type="password" autocomplete="new-password"></label>
+    <small class="password-note"></small>
+    <small>The browser signs in to the desktop itself, so this password is sent to this page inside the desktop's address. It is removed when the desktop address changes.</small>
+    <label>Folder in the VM for finished files <input data-key="files_dir" required spellcheck="false"></label>
+  </fieldset></template>
+  </fieldset>
+  <footer><button id="save" class="solid" disabled>Save</button><span id="note" role="status">Loading…</span></footer>
+</form>
+<script src="/words.js"></script>
+<script src="/settings.js"></script>
+</body>
+</html>

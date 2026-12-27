@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Replay · DW-NOCA</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="replay">
+<header class="bar"><a id="back" href="/">← Back</a><h1 id="title">Loading…</h1><p id="note" role="status"></p><a id="save" download>Download</a><button id="delete" type="button">Delete recording</button></header>
+<nav id="steps" aria-label="Steps">
+  <input id="find" type="search" placeholder="Search steps, commands, results" aria-label="Search steps">
+  <div id="kinds" role="group" aria-label="Show"></div>
+  <p id="found" role="status" hidden></p>
+  <ol id="list"></ol>
+</nav>
+<main id="player">
+  <div id="stage">
+    <img id="shot" alt="">
+    <p id="none" hidden></p>
+    <svg id="overlay" viewBox="0 0 1920 1080" aria-hidden="true"><g id="target" hidden><rect class="edge"/><rect class="frame"/></g></svg>
+  </div>
+  <div id="track" aria-hidden="true"></div><p id="spent"></p>
+  <div id="controls" class="row">
+    <button id="prev" type="button" aria-label="Previous step">←</button><button id="play" type="button">Play</button><button id="next" type="button" aria-label="Next step">→</button>
+    <input id="seek" type="range" min="0" value="0" aria-label="Step"><span id="count"></span>
+    <button id="side" type="button" aria-pressed="false">Show before</button>
+  </div>
+  <section id="detail" aria-live="polite"></section>
+  <details id="asked" hidden><summary>The whole request, as NOCA received it</summary><pre></pre></details>
+</main>
+<aside id="claims" aria-label="What it claims"></aside>
+<script src="/words.js"></script>
+<script src="/replay.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+DW-NOCA (the `deskwitness` package)
+Copyright 2026 The DW-NOCA authors
+
+This product is built on noca-ui (https://github.com/jpliem/noca-ui),
+Copyright 2026 jpliem, licensed under the Apache License, Version 2.0.
+The files that came from it have been changed, and each of them says so in its first lines.
+
+The model reminders in deskwitness/steady.py and the way NOCA's records are read
+follow the behaviour of NVIDIA NOCA (https://github.com/NVIDIA/NOCA), Apache License 2.0.
+NVIDIA and NOCA are names of their owners. This project is not made or endorsed by NVIDIA.

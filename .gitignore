@@ -1,0 +1,27 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+
+# Keys and private state. They live in ~/.config/deskwitness. If a copy ever lands in this folder, it must not be committed.
+*.token
+*.key
+*.pass
+router.before.yaml
+signin.codes
+server.proof
+started.json
+settings.json
+permissions.*.json
+cleared.*.json
+*.new
+.env
+.env.*
+gitleaks.tar.gz
+result.txt
+
+# Recordings. They live in ~/.local/share/deskwitness and can show anything that was on the VM's screen.
+events.jsonl
+decisions.jsonl
